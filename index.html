@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wilson Amorim Dantas</title>
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://wilson-amorim.github.io/">
+<meta property="og:title" content="Wilson Amorim Dantas | Supervisor de TI">
+<meta property="og:description" content="Análise de negócios, implantação e suporte de ERP/TMS, SQL e gestão de projetos.">
+<meta property="og:image" content="https://wilson-amorim.github.io/foto.jpg">
+<meta name="claude:search" content="Portfólio profissional de Wilson Amorim Dantas, supervisor de TI com experiência em ERP e TMS Protheus, dados e gestão de projetos no transporte. Site de uma página com trajetória, projetos, competências, cursos filtráveis e contato. Também um currículo online.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+/* layout: faixa azul-marinho no topo, trajetória desenhada como uma rota, seções em coluna única */
+:root{
+  --navy:#112a47; --gold:#f5b81f; --bg:#f4f6f9; --surface:#ffffff;
+  --ink:#16263b; --muted:#5a6779; --line:#d8dee7; --accent:#8a6100;
+  --display:"Barlow Condensed","Arial Narrow",sans-serif;
+  --body:"Source Sans 3","Segoe UI",sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--navy:#0d2038;--bg:#0a121e;--surface:#121e2f;--ink:#e8edf5;--muted:#9eabbe;--line:#26364d;--accent:#f5b81f;color-scheme:dark}
+}
+:root[data-theme="dark"]{--navy:#0d2038;--bg:#0a121e;--surface:#121e2f;--ink:#e8edf5;--muted:#9eabbe;--line:#26364d;--accent:#f5b81f;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--body)}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+h1,h2,h3{font-family:var(--display);line-height:1.1;text-wrap:balance}
+h2{font-size:2rem;margin-bottom:24px}
+h3{font-size:1.4rem}
+section{padding:56px 0 0;scroll-margin-top:60px}
+nav{position:sticky;top:0;z-index:2;background:var(--navy);border-bottom:3px solid var(--gold)}
+nav .wrap{display:flex;gap:22px;overflow-x:auto;padding-top:12px;padding-bottom:12px}
+nav a{color:#dfe6f1;text-decoration:none;font-weight:600;white-space:nowrap}
+nav a:hover{color:var(--gold)}
+header{background:var(--navy);color:#fff;padding:52px 0 44px}
+.hero{display:flex;gap:40px;align-items:center;flex-wrap:wrap}
+.hero img{width:210px;height:210px;border-radius:50%;border:6px solid var(--gold);object-fit:cover}
+.hero div{flex:1;min-width:280px}
+h1{font-size:clamp(2.6rem,7vw,4.2rem);text-transform:uppercase}
+.role{color:var(--gold);font-weight:700;font-size:1.15rem;margin:8px 0 12px}
+.lead{color:#cdd8e8;max-width:56ch}
+.btn{display:inline-block;margin-top:20px;background:var(--gold);color:#112a47;padding:10px 22px;border-radius:4px;font:700 1rem var(--body);text-decoration:none;border:0;cursor:pointer}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:40px}
+.stat{border-left:5px solid var(--gold);padding:4px 0 4px 14px}
+.stat b{display:block;font:700 2.8rem/1 var(--display);font-variant-numeric:tabular-nums}
+.stat span{color:#cdd8e8;font-size:.95rem;line-height:1.3;display:block}
+.about p{max-width:65ch;margin-bottom:14px}
+.route{list-style:none;position:relative}
+.route li{position:relative;padding:0 0 36px 40px}
+.route li::before{content:"";position:absolute;left:8px;top:8px;bottom:-8px;border-left:3px dashed var(--line)}
+.route li:last-child{padding-bottom:0}
+.route li:last-child::before{display:none}
+.route li::after{content:"";position:absolute;left:0;top:3px;width:19px;height:19px;border-radius:50%;background:var(--bg);border:5px solid var(--gold)}
+.route li.now::after{background:var(--gold);box-shadow:0 0 0 4px color-mix(in srgb,var(--gold) 30%,transparent)}
+.when{color:var(--accent);font-weight:700;font-variant-numeric:tabular-nums}
+.where{color:var(--muted);margin-bottom:8px}
+.route ul,.courses ul{padding-left:18px}
+.route ul li{padding:0 0 4px;max-width:68ch}
+.route ul li::before,.route ul li::after{display:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:6px;padding:20px}
+.card h3{margin-bottom:6px}
+.card small{display:block;color:var(--muted);font-size:.95rem;margin-bottom:8px}
+.levels{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:24px}
+.levels span{background:var(--navy);color:#fff;padding:8px 16px;border-radius:4px;font-weight:600}
+.levels em{color:var(--gold);font-style:normal;margin-left:8px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.filters button{font:600 .95rem var(--body);padding:7px 14px;border-radius:20px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#112a47}
+.courses{list-style:none}
+.courses li{display:flex;justify-content:space-between;gap:4px 20px;flex-wrap:wrap;padding:10px 0;border-bottom:1px solid var(--line)}
+.courses li[hidden]{display:none}
+.courses span{color:var(--muted);font-variant-numeric:tabular-nums}
+footer{background:var(--navy);color:#fff;margin-top:64px;padding:48px 0;scroll-margin-top:60px}
+footer p{color:#cdd8e8}
+footer .mail{font:700 clamp(1.3rem,5vw,2rem) var(--display);color:#fff;margin-top:12px;overflow-wrap:anywhere;user-select:all}
+@media (max-width:640px){
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .hero{justify-content:center;text-align:center}
+  .lead{margin:0 auto}
+}
+</style>
+</head>
+<body>
+<nav aria-label="Seções"><div class="wrap">
+  <a href="#sobre">Sobre</a><a href="#servicos">Serviços</a><a href="#trajetoria">Trajetória</a><a href="#projetos">Projetos</a><a href="#competencias">Competências</a><a href="#cursos">Cursos</a><a href="#contato">Contato</a>
+</div></nav>
+
+<header><div class="wrap">
+  <div class="hero">
+    <img src="foto.jpg" alt="Foto de Wilson Amorim Dantas" width="210" height="210">
+    <div>
+      <h1>Wilson Amorim Dantas</h1>
+      <p class="role">Supervisor de TI · Gestão de projetos, ERP/TMS e dados</p>
+      <p class="lead">Faço a tecnologia funcionar na operação de transporte, do sistema ao indicador que chega à diretoria.</p>
+      <p class="lead"><strong>Disponível para análise de negócios, implementação, implantação, suporte e gestão.</strong></p>
+      <a class="btn" href="https://wa.me/5511985900445?text=Ol%C3%A1%2C%20Wilson!%20Vi%20seu%20portf%C3%B3lio." target="_blank" rel="noopener">Chamar no WhatsApp</a>
+    </div>
+  </div>
+  <div class="stats">
+    <div class="stat"><b>20+</b><span>anos em Tecnologia da Informação</span></div>
+    <div class="stat"><b>5</b><span>pessoas na equipe de TI</span></div>
+    <div class="stat"><b>15</b><span>filiais ativas em 5 estados</span></div>
+    <div class="stat"><b>300</b><span>usuários diretos e indiretos</span></div>
+  </div>
+</div></header>
+
+<main class="wrap">
+<section id="sobre" class="about">
+  <h2>Sobre mim</h2>
+  <p>Tenho mais de 20 anos em Tecnologia da Informação. Desde 2014 respondo pela gestão completa da área de TI em transportadora, com autonomia para definir prioridades e conduzir projetos, apoiando a diretoria.</p>
+  <p>Lidero equipe de 5 pessoas, consultorias e fornecedores. Fiz a gestão da implantação do TMS Protheus e tenho base técnica em SQL Server, qualidade de software e análise de negócios.</p>
+  <p>Trabalho com prioridades claras, comunicação direta com as áreas e acompanhamento até a entrega funcionar na operação.</p>
+</section>
+
+<section id="servicos">
+  <h2>Como posso ajudar</h2>
+  <div class="grid">
+    <article class="card"><h3>SQL: queries, relatórios e workflows</h3><p>Desenvolvo queries, relatórios e workflows em SQL para atender as áreas da empresa.</p></article>
+    <article class="card"><h3>Análise de negócios</h3><p>Levanto requisitos com as áreas, mapeio processos e transformo a necessidade em especificação e entrega.</p></article>
+    <article class="card"><h3>Implementação</h3><p>Customizações, integrações e automações em ERP e TMS, com testes e homologação.</p></article>
+    <article class="card"><h3>Implantação de sistemas</h3><p>Disponível para implantação de ERP e TMS, do planejamento à operação funcionando.</p></article>
+    <article class="card"><h3>Suporte</h3><p>Sustentação de sistemas e atendimento aos usuários, com controle de chamados e SLA.</p></article>
+    <article class="card"><h3>Gestão de TI e projetos</h3><p>Disponível para gestão de equipes, projetos, fornecedores, custos e SLA.</p></article>
+  </div>
+</section>
+
+<section id="trajetoria">
+  <h2>Trajetória</h2>
+  <ol class="route">
+    <li class="now">
+      <p class="when">01/2014 – atual</p><h3>Supervisor de TI</h3>
+      <p class="where">Transportadora Pituta · Guarulhos - SP</p>
+      <ul>
+        <li>Gestão do projeto de implantação do TMS Protheus, coordenando a equipe externa da TOTVS, e sustentação do ERP e TMS.</li>
+        <li>Automação de processos com Fluig e indicadores em Power BI para apoiar as decisões da diretoria.</li>
+        <li>Análise de custos, negociação com fornecedores e redução de despesas.</li>
+        <li>Chamados, SLA, ativos, inventário e abertura de filiais.</li>
+        <li>Atuação em segurança e conformidade: ISO 27001, LGPD e OEA.</li>
+      </ul>
+    </li>
+    <li>
+      <p class="when">05/2010 – 12/2013</p><h3>Analista de Negócios de TI</h3>
+      <p class="where">Translute Transportes · Barueri - SP</p>
+      <ul>
+        <li>Operação do TMS e-Cargo (Signa | NSTech), com melhorias que reduziram em cerca de 30% as falhas operacionais.</li>
+        <li>Priorização de demandas de TI, com redução de 25% no tempo médio de atendimento.</li>
+        <li>Implantação e homologação das integrações com REPOM e RioSoft.</li>
+        <li>Especificação de requisitos e condução de projetos junto a fornecedores.</li>
+      </ul>
+    </li>
+    <li>
+      <p class="when">01/2010 – 04/2010</p><h3>Analista de Testes</h3>
+      <p class="where">DRM Consultoria · São Paulo - SP</p>
+      <ul>
+        <li>Testes funcionais, requisitos e arquitetura (CMMI nível 2 e RUP).</li>
+        <li>Projeto Basiléia II, conforme requisitos do Banco Central.</li>
+      </ul>
+    </li>
+    <li>
+      <p class="when">04/2004 – 12/2009</p><h3>Analista e Coordenador de Testes e Qualidade</h3>
+      <p class="where">Signa Consultoria e Sistemas · São Paulo - SP</p>
+      <ul>
+        <li>Atuação no sistema e-Cargo, de logística multimodal.</li>
+        <li>Coordenação e desenvolvimento da equipe de testes.</li>
+        <li>Processos de qualidade, modelos de maturidade e testes automatizados.</li>
+        <li>Suporte e integração de dados em Oracle, MySQL e SQL Server.</li>
+      </ul>
+    </li>
+    <li>
+      <p class="when">02/2001 – 03/2004</p><h3>Auxiliar Administrativo - Cobranças</h3>
+      <p class="where">Collect do Brasil · Santo André - SP</p>
+      <ul><li>Coordenação da equipe de cobrança e controle de notas fiscais.</li></ul>
+    </li>
+  </ol>
+</section>
+
+<section id="projetos">
+  <h2>Projetos e entregas</h2>
+  <div class="grid">
+    <article class="card"><h3>Implantação do TMS Protheus</h3><small>Transportadora Pituta</small><p>Gestão do projeto, coordenando a equipe externa da TOTVS, e sustentação do ERP e TMS.</p></article>
+    <article class="card"><h3>Automação e indicadores</h3><small>Transportadora Pituta</small><p>Fluxos em Fluig e dashboards em Power BI para apoiar as decisões da diretoria.</p></article>
+    <article class="card"><h3>Integrações REPOM e RioSoft</h3><small>Translute Transportes</small><p>Implantação, testes e homologação junto aos fornecedores.</p></article>
+    <article class="card"><h3>Projeto Basiléia II</h3><small>DRM Consultoria</small><p>Validação de processos em conformidade com requisitos do Banco Central.</p></article>
+    <article class="card"><h3>Maturidade e qualidade de software</h3><small>Signa Consultoria e Sistemas</small><p>Participação na implementação de modelos de maturidade e estruturação de processos de testes.</p></article>
+  </div>
+</section>
+
+<section id="competencias">
+  <h2>Competências</h2>
+  <div class="levels">
+    <span>SQL Server<em>Avançado</em></span><span>Excel<em>Avançado</em></span><span>Windows<em>Avançado</em></span><span>Pacote Office<em>Avançado</em></span>
+  </div>
+  <div class="grid">
+    <article class="card"><h3>Gestão</h3><p>Projetos, equipes, SLA, custos, contratos, fornecedores, ativos e filiais.</p></article>
+    <article class="card"><h3>Sistemas</h3><p>Protheus ERP e TMS, e-Cargo (Signa | NSTech), Fluig, REPOM e RioSoft.</p></article>
+    <article class="card"><h3>Dados e desenvolvimento</h3><p>SQL Server, Oracle, Power BI, GoodData, ADVPL, Python, PHP, ASP e HTML.</p></article>
+    <article class="card"><h3>Métodos e conformidade</h3><p>PMBoK, ágeis, ITIL, RUP, CMMI, MPS.Br, ISO 27001, LGPD e OEA.</p></article>
+    <article class="card"><h3>Idiomas</h3><p>Português nativo, inglês intermediário e espanhol básico.</p></article>
+    <article class="card"><h3>Formação</h3><p>Ciência da Computação, UNINOVE, 2006 – 2009.</p></article>
+  </div>
+</section>
+
+<section id="cursos">
+  <h2>Cursos e certificações</h2>
+  <div class="filters" role="group" aria-label="Filtrar cursos por área">
+    <button type="button" id="f-all" data-f="" aria-pressed="true">Todos</button>
+    <button type="button" id="f-g" data-f="g" aria-pressed="false">Gestão e liderança</button>
+    <button type="button" id="f-s" data-f="s" aria-pressed="false">Segurança e conformidade</button>
+    <button type="button" id="f-d" data-f="d" aria-pressed="false">Dados e Office</button>
+    <button type="button" id="f-t" data-f="t" aria-pressed="false">Transporte e fiscal</button>
+    <button type="button" id="f-x" data-f="x" aria-pressed="false">Sistemas e tecnologia</button>
+  </div>
+  <ul class="courses" style="padding:0">
+    <li data-c="g">Liderança Estratégica com Metodologias Ágeis<span>Setcesp · 6h · 2025</span></li>
+    <li data-c="g">Liderança Estratégica para Gerentes e Supervisores<span>Setcesp · 6h · 2024</span></li>
+    <li data-c="g">Excelência no Atendimento ao Cliente no TRC<span>Setcesp · 6h · 2024</span></li>
+    <li data-c="g">Comunicação e seus Impactos<span>Setcesp · 2024</span></li>
+    <li data-c="g">Gestão de Projetos<span>Catho · 2009</span></li>
+    <li data-c="g">Introdução ao MPS.Br<span>2008</span></li>
+    <li data-c="s">Riscos de Segurança da Informação - ABNT ISO/IEC 27005<span>ABNT · 16h · 2024</span></li>
+    <li data-c="s">OEA - Operador Econômico Autorizado<span>Setcesp · 4h30 · 2025</span></li>
+    <li data-c="s">LGPD Descomplicada<span>SEST SENAT · 8h · 2021</span></li>
+    <li data-c="d">Power BI Desktop<span>Ka Solution · 20h · 2022</span></li>
+    <li data-c="d">Power BI Análise Avançada<span>Ka Solution · 12h · 2022</span></li>
+    <li data-c="d">Power BI Serviços<span>Ka Solution · 8h · 2022</span></li>
+    <li data-c="d">Visão Geral do Power BI<span>Ka Solution · 8h · 2022</span></li>
+    <li data-c="d">GoodData<span>TOTVS · 24h · 2019</span></li>
+    <li data-c="d">GoodData On-line<span>TOTVS · 4h · 2019-20</span></li>
+    <li data-c="d">Gestão de Indicadores - Analytics<span>TOTVS · 1h30 · 2019</span></li>
+    <li data-c="d">Excel Intermediário (tabela dinâmica e gráficos)<span>SEST SENAT · 15h · 2021</span></li>
+    <li data-c="d">Pacote Office completo, com Excel avançado<span>Centro de Informática ABC · 2000</span></li>
+    <li data-c="t">Documentos Fiscais Eletrônicos no TRC, com IBS e CBS no CT-e<span>Setcesp · 6h · 2026</span></li>
+    <li data-c="t">ANTT: Novas Regras do MDF-e e do Piso Mínimo do Frete<span>Setcesp · 4h · 2026</span></li>
+    <li data-c="t">CT-e Versão 4.0<span>Setcesp · 4h · 2024</span></li>
+    <li data-c="t">Vale-Pedágio na Prática<span>Setcesp · 3h · 2021</span></li>
+    <li data-c="t">Tratativas de ICMS<span>Setcesp · 2007</span></li>
+    <li data-c="x">Protheus TMS e Configurador<span>TOTVS · 2014</span></li>
+    <li data-c="x">Inteligência Artificial na Logística<span>Setcesp · 6h · 2024</span></li>
+  </ul>
+</section>
+</main>
+
+<footer id="contato"><div class="wrap">
+  <h2>Vamos conversar?</h2>
+  <p>Guarulhos - SP · CNH B, carro próprio · Disponível para viagens e mudança</p>
+  <p class="mail" id="mail">wilsinhoamorim@hotmail.com</p>
+  <p>WhatsApp: (11) 98590-0445</p>
+  <a class="btn" href="https://wa.me/5511985900445?text=Ol%C3%A1%2C%20Wilson!%20Vi%20seu%20portf%C3%B3lio." target="_blank" rel="noopener">Chamar no WhatsApp</a>
+  <button type="button" class="btn" id="copy">Copiar e-mail</button>
+</div></footer>
+
+<script>
+document.querySelectorAll('.filters button').forEach(function(b){
+  b.addEventListener('click',function(){
+    document.querySelectorAll('.filters button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});
+    document.querySelectorAll('.courses li').forEach(function(li){li.hidden=!!b.dataset.f&&li.dataset.c!==b.dataset.f});
+  });
+});
+document.getElementById('copy').addEventListener('click',function(){
+  var btn=this, mail=document.getElementById('mail');
+  function fail(){var r=document.createRange();r.selectNodeContents(mail);var s=getSelection();s.removeAllRanges();s.addRange(r);btn.textContent='E-mail selecionado, use Ctrl+C'}
+  try{navigator.clipboard.writeText(mail.textContent).then(function(){btn.textContent='E-mail copiado'},fail)}catch(e){fail()}
+});
+</script>
+</body>
+</html>
